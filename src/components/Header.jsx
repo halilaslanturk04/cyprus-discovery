@@ -6,7 +6,7 @@ export default function Header({ onHome }) {
     <header className="site-header">
       <div className="shell header-content">
         <button className="brand" onClick={onHome} aria-label={t.home}>
-          <img className="brand-logo" src="/images/brand/logo.png" alt="" width="56" height="56" />
+          <img className="brand-logo" src="/images/brand/logo.svg" alt="" width="56" height="56" />
           <span className="brand-name">Cyprus <span>Discovery</span></span>
         </button>
         <div className="language-switch" role="group" aria-label="Language / Dil">

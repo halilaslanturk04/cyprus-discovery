@@ -1,20 +1,14 @@
-import { setOptions, importLibrary } from "@googlemaps/js-api-loader"
-setOptions({
-  key: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
-  v: "weekly",
-})
-
 async function getPlaceDetails(placeId) {
-    const {Place} = await importLibrary("places")
+  const response = await fetch(
+    `http://localhost:5000/api/place/${placeId}`
+  );
 
-    const place = new Place({
-        id:placeId,
-    })
+  if (!response.ok) {
+    throw new Error("Mekân bilgileri alınamadı");
+  }
 
-    await place.fetchFields({
-        fields: ["displayName","rating","formattedAddress","userRatingCount","googleMapsURI","photos"],
-    })
-    return place
+  const data = await response.json();
+  return data;
 }
 
-export {getPlaceDetails}
+export { getPlaceDetails };

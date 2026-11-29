@@ -53,7 +53,7 @@
   .choice-title { @apply mt-4 flex items-center justify-between gap-2 text-base font-bold text-slate-800 sm:text-xl; }
   .choice-arrow { @apply text-cyan-700; }
   .choice-description { @apply mt-2 block text-sm leading-relaxed text-slate-500; }
-  .explore-icon { @apply flex size-12 items-center justify-center rounded-2xl bg-[#fff3da] text-2xl; }
+  .explore-icon { @apply flex size-12 items-center justify-center rounded-2xl bg-[#fff3da] text-cyan-800; }
   .explore-card { @apply border-cyan-100 bg-white active:scale-95; }
   .explore-action { @apply mt-5 flex items-center justify-between gap-2 rounded-xl bg-cyan-50 px-3 py-3 text-xs font-bold text-cyan-800 transition sm:text-sm; }
   .explore-card:hover .explore-action { @apply bg-cyan-800 text-white; }

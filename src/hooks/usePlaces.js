@@ -20,12 +20,12 @@ export default function usePlaces(region, category, subCategory) {
           const details = await getPlaceDetails(place.placeId)
           return {
             ...place,
-            displayName: details.displayName,
+            displayName: details.displayName?.text,
             rating: details.rating,
             formattedAddress: details.formattedAddress,
             userRatingCount: details.userRatingCount,
-            googleMapsURI: details.googleMapsURI,
-            photoUrl: details.photos?.[0]?.getURI(),
+            googleMapsURI: details.googleMapsUri,
+            photoUrl: details.photoUrl,
           }
         }))
         if (active) setGooglePlaces(results)
