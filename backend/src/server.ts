@@ -1,11 +1,12 @@
+import { Redis } from "@upstash/redis";
 import places from "./data/places.js";
 import "dotenv/config";
 import cors from "cors";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
-console.log("Anahtar yüklendi mi?", Boolean(process.env.GOOGLE_PLACES_API_KEY));
 
 const app = express();
+const redis = Redis.fromEnv();
 const limiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 100,
@@ -39,6 +40,35 @@ app.get("/api/place/:id", limiter, async (req, res) => {
   }
 
   try {
+    // Günlük Google API kullanım kontrolü
+    const today = new Date().toISOString().slice(0, 10);
+    const key = `places:daily:${today}`;
+    let count: number;
+    try {
+      count = (await redis.eval(
+        `
+  local count = redis.call("INCR", KEYS[1])
+  if count == 1 then
+    redis.call("EXPIRE", KEYS[1], 86400)
+  end
+  return count
+  `,
+        [key],
+        [],
+      )) as number;
+    } catch (error) {
+      console.error("Redis sayaç hatası:", error);
+
+      return res.status(503).json({
+        error: "Servis geçici olarak kullanılamıyor.",
+      });
+    }
+
+    if (count > 100) {
+      return res.status(429).json({
+        error: "Günlük API kullanım sınırına ulaşıldı.",
+      });
+    }
     // 2. Google Places API'den mekân bilgilerini al
     const response = await fetch(
       `https://places.googleapis.com/v1/places/${id}`,
@@ -48,7 +78,7 @@ app.get("/api/place/:id", limiter, async (req, res) => {
           "X-Goog-FieldMask":
             "displayName,rating,formattedAddress,userRatingCount,googleMapsUri,photos",
         },
-      }
+      },
     );
 
     // 3. Google hata döndürürse işlemi durdur
@@ -74,7 +104,7 @@ app.get("/api/place/:id", limiter, async (req, res) => {
             headers: {
               "X-Goog-Api-Key": process.env.GOOGLE_PLACES_API_KEY!,
             },
-          }
+          },
         );
 
         if (photoResponse.ok) {
@@ -91,7 +121,6 @@ app.get("/api/place/:id", limiter, async (req, res) => {
       ...data,
       photoUrl,
     });
-
   } catch (error) {
     console.error("Google Places hatası:", error);
 
