@@ -26,6 +26,16 @@ app.get("/health", (req, res) => {
     message: "status:ok",
   });
 });
+app.get("/redis-check", async (req, res) => {
+  try {
+    const result = await redis.ping();
+    return res.json({ redis: result });
+  } catch {
+    return res.status(503).json({
+      error: "Redis bağlantısı başarısız"
+    });
+  }
+});
 
 app.get("/api/place/:id", limiter, async (req, res) => {
   const id = req.params.id;
