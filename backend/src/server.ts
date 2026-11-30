@@ -14,11 +14,12 @@ const limiter = rateLimit({
   legacyHeaders: false,
   message: { error: "Çok fazla istek gönderdiniz. Lütfen bekleyin." },
 });
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-  }),
-);
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://cyprus-discovery-nu.vercel.app"
+  ]
+}));
 app.use(express.json());
 
 

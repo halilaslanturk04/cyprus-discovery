@@ -1,7 +1,7 @@
 async function getPlaceDetails(placeId) {
   const response = await fetch(
-    `http://localhost:5000/api/place/${placeId}`
-  );
+  `https://cyprus-discovery-api.onrender.com/api/place/${placeId}`
+);
 
   if (!response.ok) {
     throw new Error("Mekân bilgileri alınamadı");
