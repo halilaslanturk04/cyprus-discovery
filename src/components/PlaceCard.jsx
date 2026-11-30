@@ -15,6 +15,23 @@ export default function PlaceCard({ place }) {
         )}
         <span className="place-region">{t.regions[place.region] || place.region}</span>
       </div>
+      {place.photoUrl && place.photoAttributions?.length > 0 && (
+  <div className="photo-attributions">
+    Fotoğraf:{" "}
+    {place.photoAttributions.map((author, index) => (
+      <span key={index}>
+        {index > 0 && ", "}
+        <a
+          href={author.uri}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {author.displayName}
+        </a>
+      </span>
+    ))}
+  </div>
+)}
       <div className="place-content">
         <h2>{name}</h2>
         <p className="place-rating">

@@ -26,6 +26,7 @@ export default function usePlaces(region, category, subCategory) {
             userRatingCount: details.userRatingCount,
             googleMapsURI: details.googleMapsUri,
             photoUrl: details.photoUrl,
+            photoAttributions: details.photos?.[0]?.authorAttributions ?? [],
           }
         }))
         if (active) setGooglePlaces(results)
